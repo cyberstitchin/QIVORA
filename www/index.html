@@ -1,0 +1,1466 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>QIVORA — Think Smart. Learn Better.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    html, body, #appSplashOverlay {
+      background: linear-gradient(135deg, #0284C7 0%, #0D9488 55%, #2DD4BF 100%) !important;
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+  <!-- Animated Launch Intro Screen (5.8s Gated Letters-to-Logo Morph) -->
+  <div id="appSplashOverlay" class="splash-overlay" role="status" aria-label="Loading QIVORA">
+    <span class="splash-central-glow" aria-hidden="true"></span>
+    <div class="splash-inner">
+      <div class="splash-morph-stage" aria-hidden="true">
+        <!-- Stage 1 & 2: Bold rounded letters + curved Amber-Gold wave/checkmark ribbon -->
+        <div class="splash-wordmark-wrap">
+          <div class="splash-morph-letters">
+            <i class="sl-slot" style="--dx: 2.35em;"><span>Q</span></i>
+            <i class="sl-slot" style="--dx: 1.40em;"><span>I</span></i>
+            <i class="sl-slot" style="--dx: 0.56em;"><span>V</span></i>
+            <i class="sl-slot" style="--dx: -0.45em;"><span>O</span></i>
+            <i class="sl-slot" style="--dx: -1.42em;"><span>R</span></i>
+            <i class="sl-slot" style="--dx: -2.35em;"><span>A</span></i>
+          </div>
+          <svg class="splash-ribbon-svg" viewBox="0 0 320 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="splashRibbonGrad" x1="0%" y1="50%" x2="100%" y2="20%">
+                <stop offset="0%" stop-color="#FBBF24" />
+                <stop offset="55%" stop-color="#F59E0B" />
+                <stop offset="100%" stop-color="#FDE68A" />
+              </linearGradient>
+              <filter id="splashRibbonGlow" x="-20%" y="-40%" width="140%" height="180%">
+                <feGaussianBlur stdDeviation="3.5" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+            <path class="splash-ribbon-path"
+              d="M 14 40 C 78 60, 148 56, 206 32 C 234 20, 266 28, 306 10"
+              stroke="url(#splashRibbonGrad)"
+              stroke-width="6.5"
+              stroke-linecap="round"
+              filter="url(#splashRibbonGlow)" />
+          </svg>
+        </div>
+
+        <!-- Converge Amber-Gold Light Pulse + Transparent Logo Reveal (120x120) -->
+        <span class="splash-amber-burst"></span>
+        <span class="splash-pulse-ring"></span>
+        <img src="assets/qivora-logo-transparent.png" alt="QIVORA" class="splash-logo-img" width="120" height="120" />
+      </div>
+
+      <!-- Stage 3: Properly Scaled Custom Wordmark Brand Lockup & Reading Hold -->
+      <div class="splash-wordmark-wrap">
+        <img src="assets/qivora-wordmark.png" alt="QIVORA" class="splash-wordmark" />
+      </div>
+      <div class="splash-subtitle">Think Smart. Learn Better.</div>
+      <div class="splash-shimmer-track" aria-hidden="true">
+        <div class="splash-shimmer-bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Top Navigation Bar -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <button type="button" class="brand" id="brandHomeBtn" aria-label="Go to Home">
+          <img src="assets/qivora-logo-transparent.png" alt="QIVORA" class="brand-logo-img" width="44" height="44" />
+          <span class="brand-text">
+            <div class="header-wordmark-wrap">
+              <img src="assets/qivora-wordmark.png" alt="QIVORA" class="header-wordmark" />
+            </div>
+            <span class="brand-sub">Think Smart. Learn Better.</span>
+          </span>
+        </button>
+
+        <div class="topbar-actions">
+          <button type="button" class="icon-btn settings-btn" id="settingsBtn" aria-label="Open Settings" title="Settings (Gemini API Key)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" />
+            </svg>
+          </button>
+          <button type="button" class="icon-btn theme-toggle" id="themeToggleBtn" aria-label="Toggle dark or light theme" title="Toggle theme">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2" />
+              <path d="M12 20v2" />
+              <path d="m4.93 4.93 1.41 1.41" />
+              <path d="m17.66 17.66 1.41 1.41" />
+              <path d="M2 12h2" />
+              <path d="M20 12h2" />
+              <path d="m6.34 17.66-1.41 1.41" />
+              <path d="m19.07 4.93-1.41 1.41" />
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <!-- HOME VIEW: Clean Airy EdTech Dashboard -->
+      <section id="homeView" class="view active" aria-labelledby="homeHeading">
+        <!-- Greeting Section -->
+        <div class="home-greeting">
+          <div class="home-greeting-copy">
+            <h1 id="homeHeading" class="home-greeting-title">Hello, Learner!</h1>
+            <p class="home-greeting-sub">Learn, Practice and Revise Smarter.</p>
+          </div>
+          <button type="button" class="btn btn-sm btn-outline home-new-deck-btn" id="openCreateDeckBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19" />
+              <line x1="5" y1="12" x2="19" y2="12" />
+            </svg>
+            <span>New Deck</span>
+          </button>
+        </div>
+
+        <!-- 2-Column Main Feature Action Cards -->
+        <div class="feature-action-grid" aria-label="Quick creation actions">
+          <button type="button" class="feature-action-card action-pdf" id="openPdfGenHomeBtn" title="Turn PDF documents into quizzes">
+            <span class="feature-action-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" />
+                <polyline points="14 2 14 8 20 8" />
+                <line x1="16" y1="13" x2="8" y2="13" />
+                <line x1="16" y1="17" x2="8" y2="17" />
+              </svg>
+            </span>
+            <span class="feature-action-title">PDF to MCQ</span>
+            <span class="feature-action-desc">Turn PDF documents into quizzes</span>
+          </button>
+
+          <button type="button" class="feature-action-card action-image" id="openImageGenHomeBtn" title="Create questions from a photo">
+            <span class="feature-action-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="18" height="18" x="3" y="3" rx="2" ry="2" />
+                <circle cx="9" cy="9" r="2" />
+                <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />
+              </svg>
+            </span>
+            <span class="feature-action-title">Image to MCQ</span>
+            <span class="feature-action-desc">Create questions from a photo</span>
+          </button>
+        </div>
+
+        <!-- Dedicated Starred Questions Quick-Access Card -->
+        <div class="starred-home-card" id="homeStarredCard">
+          <div class="starred-home-left">
+            <span class="starred-home-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+              </svg>
+            </span>
+            <div class="starred-home-info">
+              <div class="starred-home-title">Starred Questions</div>
+              <div class="starred-home-sub" id="homeStarredCountLabel">0 saved for quick revision</div>
+            </div>
+          </div>
+          <div class="starred-home-actions">
+            <button type="button" class="btn btn-sm btn-ghost" id="openStarredReviewBtn">Review</button>
+            <button type="button" class="btn btn-sm btn-primary" id="startStarredQuizBtn">Practice</button>
+          </div>
+        </div>
+
+        <div class="section-heading-row">
+          <h2 class="section-title">Continue Revision</h2>
+          <span class="section-meta" id="homeDeckCountLabel">0 decks</span>
+        </div>
+
+        <!-- Subject Decks Horizontal Card List -->
+        <div class="decks-grid continue-revision-list" id="decksGrid"></div>
+
+        <!-- Empty State -->
+        <div class="empty-state hidden" id="decksEmptyState">
+          <div class="empty-icon-svg" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+            </svg>
+          </div>
+          <h2>No Subject Decks Yet</h2>
+          <p>Create your first subject deck or import a PDF/photo to start revising offline.</p>
+          <button type="button" class="btn btn-primary" id="emptyCreateDeckBtn">Create First Deck</button>
+        </div>
+      </section>
+
+      <!-- IMPORT TAB VIEW -->
+      <section id="importView" class="view" aria-labelledby="importViewHeading">
+        <div class="tab-page-header">
+          <h1 id="importViewHeading" class="page-title">Import &amp; Backup</h1>
+          <p class="page-subtitle">Add MCQs via Offline OCR, AI Vision, bulk text paste, or JSON backup.</p>
+        </div>
+
+        <div class="hub-grid">
+          <button type="button" class="hub-card hub-card-featured" id="hubOpenPdfBtn">
+            <span class="hub-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" />
+                <polyline points="14 2 14 8 20 8" />
+                <line x1="16" y1="13" x2="8" y2="13" />
+                <line x1="16" y1="17" x2="8" y2="17" />
+              </svg>
+            </span>
+            <span class="hub-card-body">
+              <span class="hub-card-title">Import PDF / Photo</span>
+              <span class="hub-card-desc">Smart hybrid pdf.js + ML Kit OCR or AI Mode (Gemini + OpenRouter fallback).</span>
+            </span>
+            <svg class="hub-card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6" /></svg>
+          </button>
+
+          <button type="button" class="hub-card" id="openBulkImportHomeBtn">
+            <span class="hub-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="8" height="4" x="8" y="2" rx="1" ry="1" />
+                <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+                <path d="M12 11h4" /><path d="M12 16h4" /><path d="M8 11h.01" /><path d="M8 16h.01" />
+              </svg>
+            </span>
+            <span class="hub-card-body">
+              <span class="hub-card-title">Bulk Paste MCQs</span>
+              <span class="hub-card-desc">Paste multiple pipe-separated questions into any deck in seconds.</span>
+            </span>
+            <svg class="hub-card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6" /></svg>
+          </button>
+
+          <button type="button" class="hub-card" id="hubCreateDeckBtn">
+            <span class="hub-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
+                <line x1="12" y1="11" x2="12" y2="17" />
+                <line x1="9" y1="14" x2="15" y2="14" />
+              </svg>
+            </span>
+            <span class="hub-card-body">
+              <span class="hub-card-title">Create New Deck</span>
+              <span class="hub-card-desc">Organize flashcards and MCQs by subject, exam, or chapter.</span>
+            </span>
+            <svg class="hub-card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6" /></svg>
+          </button>
+        </div>
+
+        <div class="section-heading-row">
+          <h2 class="section-title">Offline Backup &amp; Restore</h2>
+        </div>
+        <div class="hub-grid hub-grid-2">
+          <button type="button" class="hub-card" id="exportBackupBtn" title="Download all decks and questions as JSON">
+            <span class="hub-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+            </span>
+            <span class="hub-card-body">
+              <span class="hub-card-title">Export JSON Backup</span>
+              <span class="hub-card-desc">Save all decks, flashcards &amp; MCQs to a file.</span>
+            </span>
+          </button>
+          <button type="button" class="hub-card" id="importBackupBtn" title="Restore decks and questions from a JSON backup">
+            <span class="hub-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="17 8 12 3 7 8" />
+                <line x1="12" y1="3" x2="12" y2="15" />
+              </svg>
+            </span>
+            <span class="hub-card-body">
+              <span class="hub-card-title">Restore JSON Backup</span>
+              <span class="hub-card-desc">Merge decks safely without duplicates.</span>
+            </span>
+          </button>
+          <input type="file" id="importBackupInput" accept=".json,application/json" class="hidden" aria-hidden="true" />
+        </div>
+      </section>
+
+      <!-- STATS TAB VIEW -->
+      <section id="statsView" class="view" aria-labelledby="statsViewHeading">
+        <div class="tab-page-header">
+          <h1 id="statsViewHeading" class="page-title">Your Progress</h1>
+          <p class="page-subtitle">Track daily revision activity, quiz scores, and flashcard mastery.</p>
+        </div>
+
+        <!-- 2x2 Pastel Learning Stats Grid -->
+        <div class="home-stats-panel" aria-label="Learning statistics">
+          <div class="pastel-stats-grid">
+            <div class="pastel-stat-card pastel-blue">
+              <div class="pastel-stat-top">
+                <span class="pastel-stat-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 11l3 3L22 4" />
+                    <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+                  </svg>
+                </span>
+                <span class="pastel-stat-val" id="homeStatQuizzesCompleted">0</span>
+              </div>
+              <span class="pastel-stat-lbl">Quizzes Completed</span>
+            </div>
+
+            <div class="pastel-stat-card pastel-green">
+              <div class="pastel-stat-top">
+                <span class="pastel-stat-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="m9 12 2 2 4-4" />
+                  </svg>
+                </span>
+                <span class="pastel-stat-val" id="homeStatAvgScore">0%</span>
+              </div>
+              <span class="pastel-stat-lbl">Average Score</span>
+            </div>
+
+            <div class="pastel-stat-card pastel-yellow">
+              <div class="pastel-stat-top">
+                <span class="pastel-stat-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z" />
+                  </svg>
+                </span>
+                <span class="pastel-stat-val" id="homeStatDaysActive">0d</span>
+              </div>
+              <span class="pastel-stat-lbl">Days Active</span>
+            </div>
+
+            <button type="button" class="pastel-stat-card pastel-rose pastel-stat-clickable" id="weakTopicsStatCard" aria-label="View Weak Topics breakdown">
+              <div class="pastel-stat-top">
+                <span class="pastel-stat-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" />
+                    <line x1="12" y1="9" x2="12" y2="13" />
+                    <line x1="12" y1="17" x2="12.01" y2="17" />
+                  </svg>
+                </span>
+                <span class="pastel-stat-val" id="homeStatWeakTopics">0</span>
+              </div>
+              <span class="pastel-stat-lbl">Weak Topics <span class="stat-tap-hint">›</span></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="section-heading-row">
+          <h2 class="section-title">Recent Test Results</h2>
+          <span class="section-meta" id="recentResultsCountLabel">0 tests</span>
+        </div>
+        <div class="recent-results-list" id="recentResultsList"></div>
+
+        <div class="stats-strip stats-strip-lg">
+          <div class="stat-pill">
+            <span class="stat-value" id="statsStreakVal">0d</span>
+            <span class="stat-label">Streak</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-value" id="statsTodayVal">0</span>
+            <span class="stat-label">Reviewed Today</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-value" id="statTotalCards">0</span>
+            <span class="stat-label">Flashcards</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-value" id="statMastered">0%</span>
+            <span class="stat-label">Mastered</span>
+          </div>
+        </div>
+
+        <div class="section-heading-row">
+          <h2 class="section-title">Deck Breakdown</h2>
+        </div>
+        <div class="stats-deck-list" id="statsDeckBreakdown"></div>
+      </section>
+
+      <!-- SETTINGS TAB VIEW -->
+      <section id="settingsTabView" class="view" aria-labelledby="settingsTabHeading">
+        <div class="tab-page-header">
+          <h1 id="settingsTabHeading" class="page-title">Settings</h1>
+          <p class="page-subtitle">Manage theme, AI provider keys, and offline storage preferences.</p>
+        </div>
+
+        <div class="hub-grid">
+          <button type="button" class="hub-card" id="settingsTabOpenAiModalBtn">
+            <span class="hub-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="7.5" cy="15.5" r="5.5" />
+                <path d="m21 2-9.6 9.6" />
+                <path d="m15.5 7.5 3 3L22 7l-3-3" />
+              </svg>
+            </span>
+            <span class="hub-card-body">
+              <span class="hub-card-title">API Keys &amp; AI Models</span>
+              <span class="hub-card-desc" id="settingsTabAiSummary">Configure Gemini &amp; OpenRouter keys and fallback mode.</span>
+            </span>
+            <svg class="hub-card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6" /></svg>
+          </button>
+
+          <button type="button" class="hub-card" id="settingsTabThemeBtn">
+            <span class="hub-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 3a9 9 0 0 0 0 18Z" />
+              </svg>
+            </span>
+            <span class="hub-card-body">
+              <span class="hub-card-title">Appearance (Dark / Light)</span>
+              <span class="hub-card-desc" id="settingsTabThemeSummary">Switch between Light and Dark theme.</span>
+            </span>
+            <svg class="hub-card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6" /></svg>
+          </button>
+
+          <button type="button" class="hub-card" id="settingsTabReplayIntroBtn">
+            <span class="hub-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+                <path d="M3 3v5h5" />
+              </svg>
+            </span>
+            <span class="hub-card-body">
+              <span class="hub-card-title">Replay Intro</span>
+              <span class="hub-card-desc">Watch the QIVORA letters-to-logo launch animation again.</span>
+            </span>
+            <svg class="hub-card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6" /></svg>
+          </button>
+
+          <div class="hub-card hub-card-static">
+            <span class="hub-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <ellipse cx="12" cy="5" rx="9" ry="3" />
+                <path d="M3 5v14a9 3 0 0 0 18 0V5" />
+                <path d="M3 12a9 3 0 0 0 18 0" />
+              </svg>
+            </span>
+            <span class="hub-card-body">
+              <span class="hub-card-title">Offline-First Storage</span>
+              <span class="hub-card-desc">All decks, flashcards, quizzes, streaks, and API keys stay strictly on this device in <code>localStorage</code>.</span>
+            </span>
+          </div>
+        </div>
+        <p class="field-hint" style="text-align:center; margin-top:1.1rem;">QIVORA — Quiz Intelligence &amp; Versatile Optimized Revision Assistant.</p>
+      </section>
+
+      <!-- DECK WORKSPACE VIEW -->
+      <section id="deckView" class="view" aria-labelledby="deckTitleHeading">
+        <div class="deck-header">
+          <div class="deck-header-top-row">
+            <button type="button" class="btn btn-ghost back-btn" id="backToHomeBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m15 18-6-6 6-6" />
+              </svg>
+              <span>All Decks</span>
+            </button>
+            <span class="compact-quiz-deck-name" id="compactQuizDeckName"></span>
+          </div>
+
+          <div class="deck-title-block">
+            <div class="deck-badge-row">
+              <span class="deck-category-pill" id="deckCategoryBadge">Subject</span>
+              <span class="deck-best-score" id="deckBestScoreBadge"></span>
+            </div>
+            <h1 id="deckTitleHeading" class="page-title">Deck Title</h1>
+            <p id="deckDescText" class="page-subtitle"></p>
+          </div>
+        </div>
+
+        <!-- Mode Switcher Tabs -->
+        <div class="mode-tabs" role="tablist" aria-label="Study modes">
+          <button type="button" class="mode-tab active" role="tab" aria-selected="true" data-mode="flashcards" id="tabFlashcards">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="16" height="12" x="4" y="6" rx="2" />
+              <path d="M8 2h8" />
+            </svg>
+            <span>Flashcards</span>
+            <span class="tab-count" id="tabFlashcardCount">0</span>
+          </button>
+          <button type="button" class="mode-tab" role="tab" aria-selected="false" data-mode="quiz" id="tabQuiz">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <polyline points="12 6 12 12 16 14" />
+            </svg>
+            <span>MCQ Quiz</span>
+            <span class="tab-count" id="tabQuizCount">0</span>
+          </button>
+          <button type="button" class="mode-tab" role="tab" aria-selected="false" data-mode="manage" id="tabManage">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 20h9" />
+              <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
+            </svg>
+            <span>Manage</span>
+          </button>
+        </div>
+
+        <!-- FLASHCARD MODE PANEL -->
+        <div id="flashcardPanel" class="mode-panel active">
+          <div id="flashcardStage" class="flashcard-stage">
+            <div class="fc-toolbar">
+              <span class="fc-counter" id="fcCounter">Card 1 of 1</span>
+              <div class="fc-toolbar-actions">
+                <button type="button" class="btn btn-sm btn-ghost" id="fcShuffleBtn" title="Shuffle flashcards">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22" />
+                    <path d="m18 2 4 4-4 4" />
+                    <path d="M2 6h1.9c1.5 0 2.9.9 3.6 2.2" />
+                    <path d="M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8" />
+                    <path d="m18 14 4 4-4 4" />
+                  </svg>
+                  <span>Shuffle</span>
+                </button>
+                <button type="button" class="btn btn-sm btn-outline" id="fcQuickAddBtn">+ Card</button>
+              </div>
+            </div>
+
+            <!-- 3D Flip Card -->
+            <div class="fc-scene">
+              <div class="fc-card" id="flashcardEl" tabindex="0" role="button" aria-label="Flashcard. Press Space or click to flip.">
+                <div class="fc-face fc-front">
+                  <span class="fc-face-label">Question / Term</span>
+                  <div class="fc-content" id="fcFrontText">Front</div>
+                  <span class="fc-hint">Tap or press Space to flip</span>
+                </div>
+                <div class="fc-face fc-back">
+                  <span class="fc-face-label">Answer / Explanation</span>
+                  <div class="fc-content" id="fcBackText">Back</div>
+                  <span class="fc-hint">Tap or press Space to flip back</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Mastery & Navigation Controls -->
+            <div class="fc-controls">
+              <button type="button" class="btn btn-ghost" id="fcPrevBtn" aria-label="Previous flashcard">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m15 18-6-6 6-6" />
+                </svg>
+                <span>Prev</span>
+              </button>
+
+              <div class="fc-mastery-actions">
+                <button type="button" class="btn btn-review" id="fcReviewBtn">Needs Review</button>
+                <button type="button" class="btn btn-mastered" id="fcMasteredBtn">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                  <span>Got It</span>
+                </button>
+              </div>
+
+              <button type="button" class="btn btn-ghost" id="fcNextBtn" aria-label="Next flashcard">
+                <span>Next</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m9 18 6-6-6-6" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div id="flashcardEmpty" class="empty-state hidden">
+            <div class="empty-icon-svg" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="18" height="14" x="3" y="5" rx="2" />
+                <line x1="3" y1="10" x2="21" y2="10" />
+              </svg>
+            </div>
+            <h2>No Flashcards in This Deck</h2>
+            <p>Add your first flashcard to start practicing with 3D flip cards.</p>
+            <button type="button" class="btn btn-primary" id="fcEmptyAddBtn">Add Flashcard</button>
+          </div>
+        </div>
+
+        <!-- MCQ QUIZ MODE PANEL -->
+        <div id="quizPanel" class="mode-panel">
+          <!-- Quiz Start Screen -->
+          <div id="quizStartScreen" class="quiz-card quiz-start">
+            <div class="empty-icon-svg quiz-start-icon-svg" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>
+            </div>
+            <h2>Timed MCQ Quiz</h2>
+            <p id="quizStartDesc">Test your knowledge with countdown-timed multiple-choice questions.</p>
+            <div class="quiz-settings-row">
+              <label for="quizTimerSelect" class="setting-label">Seconds per question:</label>
+              <select id="quizTimerSelect" class="select-input">
+                <option value="15">15s (Fast)</option>
+                <option value="20" selected>20s (Standard)</option>
+                <option value="30">30s (Relaxed)</option>
+                <option value="45">45s (Deep)</option>
+              </select>
+            </div>
+            <div class="quiz-marking-setup-grid">
+              <div class="quiz-marking-field">
+                <label for="quizNegativeSelect" class="setting-label">Negative Marking</label>
+                <select id="quizNegativeSelect" class="select-input">
+                  <option value="0">No Negative (+1 / 0)</option>
+                  <option value="0.25">1/4 Negative (-0.25)</option>
+                  <option value="0.333333">1/3 Negative (-0.33)</option>
+                  <option value="0.4">1/2.5 Negative (-0.40)</option>
+                </select>
+              </div>
+              <div class="quiz-marking-field">
+                <label for="quizMarksPerQSelect" class="setting-label">Marks / Question</label>
+                <select id="quizMarksPerQSelect" class="select-input">
+                  <option value="1" selected>1 Mark (Standard)</option>
+                  <option value="2">2 Marks (UPSC Prelims)</option>
+                </select>
+              </div>
+            </div>
+            <button type="button" class="btn btn-primary btn-lg" id="startQuizBtn">Start Quiz</button>
+          </div>
+
+          <!-- Active Quiz Screen -->
+          <div id="quizActiveScreen" class="quiz-card hidden">
+            <div class="quiz-top-meta">
+              <span class="quiz-progress-text" id="quizProgressText">Question 1 of 5</span>
+              <div class="quiz-top-controls">
+                <button type="button" class="quiz-chip-btn" id="quizMarkReviewBtn" aria-pressed="false" title="Mark question for review">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
+                  </svg>
+                  <span id="quizMarkReviewLabel">Mark</span>
+                </button>
+                <button type="button" class="quiz-chip-btn" id="quizPaletteToggleBtn" aria-expanded="false" aria-controls="quizPaletteDrawer" title="Toggle Question Palette">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect width="7" height="7" x="3" y="3" rx="1" />
+                    <rect width="7" height="7" x="14" y="3" rx="1" />
+                    <rect width="7" height="7" x="14" y="14" rx="1" />
+                    <rect width="7" height="7" x="3" y="14" rx="1" />
+                  </svg>
+                  <span>Palette</span>
+                </button>
+                <div class="quiz-timer-pill" id="quizTimerPill">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
+                  </svg>
+                  <span id="quizTimerText">20s</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Collapsible Question Palette Drawer -->
+            <div class="quiz-palette-drawer hidden" id="quizPaletteDrawer" aria-label="Question palette">
+              <div class="quiz-palette-legend">
+                <span class="palette-legend-item"><i class="dot dot-answered"></i>Answered</span>
+                <span class="palette-legend-item"><i class="dot dot-marked"></i>Marked</span>
+                <span class="palette-legend-item"><i class="dot dot-unvisited"></i>Unvisited</span>
+              </div>
+              <div class="quiz-palette-grid" id="quizPaletteGrid"></div>
+            </div>
+
+            <div class="timer-bar-track" aria-hidden="true">
+              <div class="timer-bar-fill" id="quizTimerBar"></div>
+            </div>
+
+            <h3 class="quiz-question" id="quizQuestionText">Question text</h3>
+
+            <div class="quiz-options" id="quizOptionsList"></div>
+
+            <div class="quiz-feedback hidden" id="quizFeedbackBox">
+              <div class="quiz-feedback-content">
+                <p id="quizFeedbackText" class="quiz-feedback-title"></p>
+                <details class="quiz-explanation-box" open>
+                  <summary class="quiz-explanation-summary">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="12" cy="12" r="10" />
+                      <line x1="12" y1="16" x2="12" y2="12" />
+                      <line x1="12" y1="8" x2="12.01" y2="8" />
+                    </svg>
+                    <span>Explanation</span>
+                    <svg class="exp-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="6 9 12 15 18 9" />
+                    </svg>
+                  </summary>
+                  <p id="quizExplanationText" class="quiz-explanation hidden"></p>
+                </details>
+              </div>
+            </div>
+
+            <div class="quiz-nav-footer">
+              <button type="button" class="btn btn-ghost quiz-prev-btn" id="quizPrevBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m15 18-6-6 6-6" />
+                </svg>
+                <span>Previous</span>
+              </button>
+              <button type="button" class="btn btn-outline quiz-finish-early-btn" id="quizFinishEarlyBtn">Submit</button>
+              <button type="button" class="btn btn-primary quiz-next-btn" id="quizNextBtn">
+                <span id="quizNextBtnLabel">Next</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m9 18 6-6-6-6" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Quiz Result Screen -->
+          <div id="quizResultScreen" class="quiz-card quiz-result hidden">
+            <div class="result-ring-wrap" aria-label="Quiz accuracy percentage">
+              <svg class="result-ring-svg" viewBox="0 0 120 120" aria-hidden="true">
+                <circle class="result-ring-track" cx="60" cy="60" r="50" />
+                <circle class="result-ring-fill" cx="60" cy="60" r="50" id="resultScoreRingCircle" />
+              </svg>
+              <div class="result-ring-center">
+                <span class="result-percent" id="resultPercentText">0%</span>
+                <span class="result-ring-sub">Accuracy</span>
+              </div>
+            </div>
+            <h2 id="resultHeading">Quiz Complete!</h2>
+            <p class="result-summary" id="resultSummaryText"></p>
+            <div class="result-stats-row result-stats-row-4">
+              <button type="button" class="result-stat stat-correct result-stat-clickable" id="resultCorrectCard" data-result-filter="correct" aria-label="Review correct answers">
+                <span class="stat-value" id="resultCorrectCount">0</span>
+                <span class="stat-label">Correct</span>
+              </button>
+              <button type="button" class="result-stat stat-wrong result-stat-clickable" id="resultWrongCard" data-result-filter="wrong" aria-label="Review wrong answers">
+                <span class="stat-value" id="resultWrongCount">0</span>
+                <span class="stat-label">Wrong</span>
+              </button>
+              <button type="button" class="result-stat stat-skipped result-stat-clickable" id="resultSkippedCard" data-result-filter="skipped" aria-label="Review skipped answers">
+                <span class="stat-value" id="resultSkippedCount">0</span>
+                <span class="stat-label">Skipped</span>
+              </button>
+              <div class="result-stat stat-time">
+                <span class="stat-value" id="resultTimeSpent">0m 0s</span>
+                <span class="stat-label">Time</span>
+              </div>
+            </div>
+
+            <!-- Live Editable Marking Scheme + Clean Summary Table -->
+            <div class="result-marking-box">
+              <div class="result-marking-controls">
+                <div class="quiz-marking-field">
+                  <label for="resultNegativeSelect">Negative Marking</label>
+                  <select id="resultNegativeSelect" class="select-input">
+                    <option value="0">None (0)</option>
+                    <option value="0.25">1/4 (-0.25)</option>
+                    <option value="0.333333">1/3 (-0.33)</option>
+                    <option value="0.4">1/2.5 (-0.40)</option>
+                  </select>
+                </div>
+                <div class="quiz-marking-field">
+                  <label for="resultMarksPerQSelect">Marks / Q</label>
+                  <select id="resultMarksPerQSelect" class="select-input">
+                    <option value="1">1 Mark</option>
+                    <option value="2">2 Marks (UPSC)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="result-summary-table" role="table" aria-label="Test Score Summary">
+                <div class="result-table-row" role="row">
+                  <span class="result-table-key">Score</span>
+                  <span class="result-table-val result-score-highlight" id="resultSummaryScore">0 / 0</span>
+                </div>
+                <div class="result-table-row" role="row">
+                  <span class="result-table-key">Accuracy</span>
+                  <span class="result-table-val" id="resultSummaryAccuracy">0%</span>
+                </div>
+                <div class="result-table-row" role="row">
+                  <span class="result-table-key">Time Taken</span>
+                  <span class="result-table-val" id="resultSummaryTime">0m 0s</span>
+                </div>
+                <div class="result-table-row" role="row">
+                  <span class="result-table-key">Marking</span>
+                  <span class="result-table-val" id="resultSummaryMarking">+1 / 0 / 0</span>
+                </div>
+                <div class="result-table-row" role="row">
+                  <span class="result-table-key">Date &amp; Time</span>
+                  <span class="result-table-val" id="resultSummaryDateTime">—</span>
+                </div>
+              </div>
+            </div>
+            <div class="result-revise-notice hidden" id="resultReviseNotice">
+              <span id="resultReviseText"></span>
+              <button type="button" class="btn btn-sm btn-outline" id="openReviseDeckBtn">Open Revise Again</button>
+            </div>
+            <div class="result-actions">
+              <button type="button" class="btn btn-primary" id="reviewAnswersBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+                <span>Review Answers</span>
+              </button>
+              <button type="button" class="btn btn-outline" id="retryQuizBtn">Retry Quiz</button>
+              <button type="button" class="btn btn-ghost" id="backToCardsFromQuizBtn">Study Flashcards</button>
+            </div>
+          </div>
+
+          <!-- Quiz Answer Review Screen -->
+          <div id="quizReviewScreen" class="quiz-card quiz-review hidden">
+            <div class="review-header">
+              <button type="button" class="btn btn-sm btn-ghost" id="backToResultBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m15 18-6-6 6-6" />
+                </svg>
+                <span>Back to Summary</span>
+              </button>
+              <h2 class="review-title">Answer Review</h2>
+            </div>
+
+            <div class="review-filter-pills" role="tablist" aria-label="Filter answers">
+              <button type="button" class="review-filter-pill active" data-review-filter="all" id="reviewFilterAll">All</button>
+              <button type="button" class="review-filter-pill" data-review-filter="correct" id="reviewFilterCorrect">Correct</button>
+              <button type="button" class="review-filter-pill" data-review-filter="wrong" id="reviewFilterWrong">Wrong</button>
+              <button type="button" class="review-filter-pill" data-review-filter="skipped" id="reviewFilterSkipped">Skipped</button>
+              <button type="button" class="review-filter-pill" data-review-filter="marked" id="reviewFilterMarked">Marked</button>
+              <button type="button" class="review-filter-pill" data-review-filter="starred" id="reviewFilterStarred">Starred</button>
+            </div>
+
+            <div class="review-list" id="quizReviewList"></div>
+          </div>
+
+          <!-- Quiz Empty State -->
+          <div id="quizEmptyState" class="empty-state hidden">
+            <div class="empty-icon-svg" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+                <line x1="12" y1="17" x2="12.01" y2="17" />
+              </svg>
+            </div>
+            <h2>No MCQ Questions Yet</h2>
+            <p>Add multiple-choice questions to this deck to unlock Timed Quiz Mode.</p>
+            <div class="result-actions">
+              <button type="button" class="btn btn-primary" id="quizEmptyAddBtn">Add MCQ Question</button>
+              <button type="button" class="btn btn-outline" id="quizEmptyPdfBtn">Import PDF</button>
+              <button type="button" class="btn btn-outline" id="quizEmptyBulkBtn">Bulk Import</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- MANAGE DECK CONTENT PANEL -->
+        <div id="managePanel" class="mode-panel">
+          <div class="manage-grid">
+            <div class="manage-section">
+              <div class="manage-section-header">
+                <h3>Flashcards (<span id="manageFcCount">0</span>)</h3>
+                <button type="button" class="btn btn-sm btn-primary" id="manageAddFcBtn">+ Add Flashcard</button>
+              </div>
+              <div class="manage-list" id="manageFcList"></div>
+            </div>
+
+            <div class="manage-section">
+              <div class="manage-section-header">
+                <h3>MCQ Questions (<span id="manageMcqCount">0</span>)</h3>
+                <div class="manage-header-actions">
+                  <button type="button" class="btn btn-sm btn-outline" id="managePdfGenBtn">Import PDF</button>
+                  <button type="button" class="btn btn-sm btn-outline" id="manageBulkImportBtn">Bulk Import</button>
+                  <button type="button" class="btn btn-sm btn-primary" id="manageAddMcqBtn">+ Add MCQ</button>
+                </div>
+              </div>
+              <div class="manage-list" id="manageMcqList"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Fixed Mobile Bottom Navigation Bar -->
+    <nav class="bottom-nav" id="bottomNav" aria-label="Main navigation">
+      <button type="button" class="bottom-nav-item active" id="navHomeBtn" data-nav-tab="home" aria-current="page">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+          <polyline points="9 22 9 12 15 12 15 22" />
+        </svg>
+        <span>Home</span>
+      </button>
+      <button type="button" class="bottom-nav-item" id="navImportBtn" data-nav-tab="import">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+          <polyline points="14 2 14 8 20 8" />
+          <line x1="12" y1="18" x2="12" y2="12" />
+          <line x1="9" y1="15" x2="15" y2="15" />
+        </svg>
+        <span>Import</span>
+      </button>
+      <button type="button" class="bottom-nav-item" id="navStatsBtn" data-nav-tab="stats">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="20" x2="18" y2="10" />
+          <line x1="12" y1="20" x2="12" y2="4" />
+          <line x1="6" y1="20" x2="6" y2="14" />
+        </svg>
+        <span>Stats</span>
+      </button>
+      <button type="button" class="bottom-nav-item" id="navSettingsBtn" data-nav-tab="settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3" />
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" />
+        </svg>
+        <span>Settings</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- MODAL: Create New Deck -->
+  <div class="modal-backdrop hidden" id="createDeckModal" role="dialog" aria-modal="true" aria-labelledby="createDeckModalTitle">
+    <div class="modal">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="modal-header">
+        <h2 id="createDeckModalTitle">Create Subject Deck</h2>
+        <button type="button" class="icon-btn modal-close" data-close-modal="createDeckModal" aria-label="Close modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+        </button>
+      </div>
+      <form id="createDeckForm" class="modal-form">
+        <div class="form-group">
+          <label for="deckTitleInput">Deck Title *</label>
+          <input type="text" id="deckTitleInput" required maxlength="60" placeholder="e.g., Data Structures &amp; Algorithms" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="deckCategoryInput">Subject / Tag</label>
+            <input type="text" id="deckCategoryInput" maxlength="24" placeholder="e.g., Computer Science" />
+          </div>
+          <div class="form-group">
+            <label for="deckIconInput">Short Label</label>
+            <input type="text" id="deckIconInput" maxlength="4" value="CS" placeholder="CS" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="deckDescInput">Description</label>
+          <textarea id="deckDescInput" rows="2" maxlength="140" placeholder="Short note about what this deck covers..."></textarea>
+        </div>
+        <div class="form-group">
+          <label>Accent Color</label>
+          <div class="color-picker" id="deckColorPicker">
+            <button type="button" class="color-swatch active" data-color="#6366f1" style="background:#6366f1" aria-label="Indigo"></button>
+            <button type="button" class="color-swatch" data-color="#0ea5e9" style="background:#0ea5e9" aria-label="Sky Blue"></button>
+            <button type="button" class="color-swatch" data-color="#10b981" style="background:#10b981" aria-label="Emerald"></button>
+            <button type="button" class="color-swatch" data-color="#f59e0b" style="background:#f59e0b" aria-label="Amber"></button>
+            <button type="button" class="color-swatch" data-color="#ec4899" style="background:#ec4899" aria-label="Pink"></button>
+            <button type="button" class="color-swatch" data-color="#8b5cf6" style="background:#8b5cf6" aria-label="Violet"></button>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close-modal="createDeckModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Create Deck</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Add Flashcard -->
+  <div class="modal-backdrop hidden" id="addFlashcardModal" role="dialog" aria-modal="true" aria-labelledby="addFcModalTitle">
+    <div class="modal">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="modal-header">
+        <h2 id="addFcModalTitle">Add Flashcard</h2>
+        <button type="button" class="icon-btn modal-close" data-close-modal="addFlashcardModal" aria-label="Close modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+        </button>
+      </div>
+      <form id="addFlashcardForm" class="modal-form">
+        <div class="form-group">
+          <label for="fcFrontInput">Front (Question / Term) *</label>
+          <textarea id="fcFrontInput" rows="3" required maxlength="300" placeholder="Enter question or concept..."></textarea>
+        </div>
+        <div class="form-group">
+          <label for="fcBackInput">Back (Answer / Explanation) *</label>
+          <textarea id="fcBackInput" rows="3" required maxlength="500" placeholder="Enter answer or explanation..."></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close-modal="addFlashcardModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Flashcard</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Add MCQ Question -->
+  <div class="modal-backdrop hidden" id="addMcqModal" role="dialog" aria-modal="true" aria-labelledby="addMcqModalTitle">
+    <div class="modal">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="modal-header">
+        <h2 id="addMcqModalTitle">Add MCQ Question</h2>
+        <button type="button" class="icon-btn modal-close" data-close-modal="addMcqModal" aria-label="Close modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+        </button>
+      </div>
+      <form id="addMcqForm" class="modal-form">
+        <div class="form-group">
+          <label for="mcqQuestionInput">Question *</label>
+          <textarea id="mcqQuestionInput" rows="3" required maxlength="1500" placeholder="Enter multiple-choice question..."></textarea>
+        </div>
+        <div class="form-group">
+          <label for="mcqOpt0">Option A *</label>
+          <input type="text" id="mcqOpt0" required maxlength="400" placeholder="First option" />
+        </div>
+        <div class="form-group">
+          <label for="mcqOpt1">Option B *</label>
+          <input type="text" id="mcqOpt1" required maxlength="400" placeholder="Second option" />
+        </div>
+        <div class="form-group">
+          <label for="mcqOpt2">Option C *</label>
+          <input type="text" id="mcqOpt2" required maxlength="400" placeholder="Third option" />
+        </div>
+        <div class="form-group">
+          <label for="mcqOpt3">Option D *</label>
+          <input type="text" id="mcqOpt3" required maxlength="400" placeholder="Fourth option" />
+        </div>
+        <div class="form-group">
+          <label for="mcqCorrectSelect">Correct Option *</label>
+          <select id="mcqCorrectSelect" class="select-input">
+            <option value="0">Option A</option>
+            <option value="1">Option B</option>
+            <option value="2">Option C</option>
+            <option value="3">Option D</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="mcqExplanationInput">Explanation (Optional)</label>
+          <textarea id="mcqExplanationInput" rows="2" maxlength="1000" placeholder="Why is this option correct?"></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close-modal="addMcqModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Question</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Bulk Paste Importer -->
+  <div class="modal-backdrop hidden" id="bulkImportModal" role="dialog" aria-modal="true" aria-labelledby="bulkImportModalTitle">
+    <div class="modal modal-lg">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="modal-header">
+        <h2 id="bulkImportModalTitle">Bulk Paste MCQ Importer</h2>
+        <button type="button" class="icon-btn modal-close" data-close-modal="bulkImportModal" aria-label="Close modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+        </button>
+      </div>
+      <form id="bulkImportForm" class="modal-form">
+        <div class="form-group">
+          <label for="bulkTargetDeckSelect">Target Deck *</label>
+          <select id="bulkTargetDeckSelect" class="select-input" required></select>
+        </div>
+        <div class="bulk-format-box">
+          <strong>Format (1 question per line):</strong>
+          <code>Question | Option A | Option B | Option C | Option D | Correct Answer</code>
+          <span class="bulk-format-hint">Correct Answer can be A/B/C/D, 1/2/3/4, or the exact text of the right option.</span>
+        </div>
+        <div class="form-group">
+          <label for="bulkPasteTextarea">Paste Questions *</label>
+          <textarea id="bulkPasteTextarea" rows="7" required placeholder="What is 2 + 2? | 3 | 4 | 5 | 6 | B&#10;Which HTML tag creates a hyperlink? | &lt;link&gt; | &lt;a&gt; | &lt;href&gt; | &lt;url&gt; | &lt;a&gt;"></textarea>
+        </div>
+        <div id="bulkImportStatus" class="bulk-status hidden" role="status"></div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close-modal="bulkImportModal">Close</button>
+          <button type="submit" class="btn btn-primary">Import Questions</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Settings (Gemini API Key) -->
+  <div class="modal-backdrop hidden" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+    <div class="modal">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="modal-header">
+        <h2 id="settingsModalTitle">Settings</h2>
+        <button type="button" class="icon-btn modal-close" data-close-modal="settingsModal" aria-label="Close modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+        </button>
+      </div>
+      <form id="settingsForm" class="modal-form">
+        <div class="byok-guide-box">
+          <div class="byok-guide-header">
+            <strong>Get Your Free Gemini API Key</strong>
+            <a href="https://aistudio.google.com" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline byok-link">Get Free API Key ↗</a>
+          </div>
+          <ol class="byok-steps">
+            <li>Open <a href="https://aistudio.google.com" target="_blank" rel="noopener noreferrer">Google AI Studio</a> and sign in with Google.</li>
+            <li>Tap <strong>Create API key</strong> and copy the key (starts with <code>AIza...</code>).</li>
+            <li>Paste it below and save — stored privately on this device.</li>
+          </ol>
+        </div>
+
+        <div class="form-group">
+          <label for="aiProviderModeSelect">AI Provider Mode</label>
+          <select id="aiProviderModeSelect" class="select-input">
+            <option value="auto" selected>Auto: Gemini → OpenRouter</option>
+            <option value="gemini">Gemini Only</option>
+            <option value="openrouter">OpenRouter Only</option>
+          </select>
+          <span class="field-hint">In Auto mode, HTTP 429 switches immediately to OpenRouter; HTTP 503 retries Gemini once after 4s, then switches to OpenRouter.</span>
+        </div>
+
+        <div class="settings-divider"><span>Gemini Settings (Primary)</span></div>
+
+        <div class="form-group">
+          <label for="geminiApiKeyInput">Gemini API Key</label>
+          <div class="input-with-action">
+            <input type="password" id="geminiApiKeyInput" autocomplete="off" spellcheck="false" placeholder="AIza..." />
+            <button type="button" class="btn btn-sm btn-ghost" id="toggleApiKeyVisBtn" aria-label="Show or hide Gemini API key">Show</button>
+          </div>
+          <span class="field-hint">Stored only on this device in <code>localStorage</code>. Sent directly to Google's Gemini API when importing PDFs or images.</span>
+        </div>
+
+        <div class="form-group">
+          <div class="label-with-action">
+            <label for="geminiModelSelect">Primary Gemini Model</label>
+            <button type="button" class="btn btn-sm btn-ghost btn-refresh-models" id="refreshGeminiModelsBtn" title="Fetch live models from Gemini API">Refresh Models</button>
+          </div>
+          <select id="geminiModelSelect" class="select-input">
+            <option value="gemini-3.8-flash" selected>gemini-3.8-flash (Default)</option>
+            <option value="gemini-2.0-flash">gemini-2.0-flash</option>
+            <option value="custom">Custom model ID…</option>
+          </select>
+          <input type="text" id="geminiCustomModelInput" class="hidden" autocomplete="off" spellcheck="false" placeholder="Enter custom model ID (e.g. gemini-3.6-flash)" />
+          <span class="field-hint" id="geminiModelsHint">Tap Refresh Models to load active models from your API key.</span>
+        </div>
+
+        <div class="form-group">
+          <label for="geminiFallbackModelSelect">Gemini Fallback Model (auto-picks a different model on 503/429)</label>
+          <select id="geminiFallbackModelSelect" class="select-input">
+            <option value="auto" selected>Auto (Different Live Model)</option>
+            <option value="gemini-2.0-flash">gemini-2.0-flash</option>
+            <option value="gemini-3.8-flash">gemini-3.8-flash</option>
+            <option value="custom">Custom model ID…</option>
+            <option value="none">None (do not switch model)</option>
+          </select>
+          <input type="text" id="geminiCustomFallbackModelInput" class="hidden" autocomplete="off" spellcheck="false" placeholder="Enter custom fallback model ID" />
+          <span class="field-hint">Never retries the same model that failed. Used on HTTP 503/429/404.</span>
+        </div>
+
+        <div class="settings-divider">
+          <span>OpenRouter Settings (Fallback / Alternative)</span>
+          <a href="https://openrouter.ai/keys" target="_blank" rel="noopener noreferrer" class="settings-inline-link">Get Key ↗</a>
+        </div>
+
+        <div class="form-group">
+          <label for="openRouterApiKeyInput">OpenRouter API Key</label>
+          <div class="input-with-action">
+            <input type="password" id="openRouterApiKeyInput" autocomplete="off" spellcheck="false" placeholder="sk-or-..." />
+            <button type="button" class="btn btn-sm btn-ghost" id="toggleOpenRouterKeyBtn" aria-label="Show or hide OpenRouter API key">Show</button>
+          </div>
+          <span class="field-hint">Free vision keys available at <a href="https://openrouter.ai/keys" target="_blank" rel="noopener noreferrer">openrouter.ai/keys</a>. Stored locally on this device.</span>
+        </div>
+
+        <div class="form-group">
+          <div class="label-with-action">
+            <label for="openRouterModelSelect">OpenRouter Vision / Chat Model</label>
+            <button type="button" class="btn btn-sm btn-ghost btn-refresh-models" id="refreshOpenRouterModelsBtn" title="Fetch active free chat/vision models">Refresh Models</button>
+          </div>
+          <select id="openRouterModelSelect" class="select-input">
+            <option value="openrouter/free" selected>Auto (Best Free Vision/Text)</option>
+            <option value="custom">Custom model ID…</option>
+          </select>
+          <input type="text" id="openRouterModelInput" class="hidden" autocomplete="off" spellcheck="false" value="openrouter/free" placeholder="Enter OpenRouter model ID (e.g. google/gemma-3-27b-it:free)" />
+          <span class="field-hint" id="openRouterModelsHint">Strictly filters out audio/music/image-gen models like lyria.</span>
+        </div>
+
+        <div id="settingsStatus" class="bulk-status hidden" role="status"></div>
+        <div class="modal-footer modal-footer-spread">
+          <button type="button" class="btn btn-ghost text-danger" id="clearApiKeyBtn">Clear Keys</button>
+          <div class="modal-footer-group">
+            <button type="button" class="btn btn-ghost" data-close-modal="settingsModal">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save Settings</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Unified Import PDF (Single & Dual PDF Modes) -->
+  <div class="modal-backdrop hidden" id="pdfGeneratorModal" role="dialog" aria-modal="true" aria-labelledby="pdfGenModalTitle">
+    <div class="modal modal-lg">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="modal-header">
+        <h2 id="pdfGenModalTitle">Import PDF</h2>
+        <button type="button" class="icon-btn modal-close" data-close-modal="pdfGeneratorModal" aria-label="Close modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+        </button>
+      </div>
+
+      <!-- 4-Step Creation Workflow Indicator -->
+      <div class="wizard-steps" id="pdfWizardSteps" aria-label="Creation progress steps">
+        <div class="wizard-step active" data-step="1">
+          <span class="wizard-step-num">1</span>
+          <span class="wizard-step-label">Upload</span>
+        </div>
+        <span class="wizard-step-line" aria-hidden="true"></span>
+        <div class="wizard-step" data-step="2">
+          <span class="wizard-step-num">2</span>
+          <span class="wizard-step-label">Generate</span>
+        </div>
+        <span class="wizard-step-line" aria-hidden="true"></span>
+        <div class="wizard-step" data-step="3">
+          <span class="wizard-step-num">3</span>
+          <span class="wizard-step-label">Review &amp; Edit</span>
+        </div>
+        <span class="wizard-step-line" aria-hidden="true"></span>
+        <div class="wizard-step" data-step="4">
+          <span class="wizard-step-num">4</span>
+          <span class="wizard-step-label">Ready</span>
+        </div>
+      </div>
+
+      <form id="pdfGeneratorForm" class="modal-form">
+        <!-- Engine Mode Toggle: Offline OCR vs AI Mode -->
+        <div class="engine-toggle" role="tablist" aria-label="Import Engine">
+          <button type="button" class="engine-toggle-btn" role="tab" aria-selected="false" data-import-engine="ocr" id="pdfEngineOcrBtn">
+            <span class="engine-toggle-title">Offline OCR (No API Key)</span>
+            <span class="engine-toggle-sub">Smart pdf.js + ML Kit (Devanagari)</span>
+          </button>
+          <button type="button" class="engine-toggle-btn active" role="tab" aria-selected="true" data-import-engine="ai" id="pdfEngineAiBtn">
+            <span class="engine-toggle-title">AI Mode (High Accuracy)</span>
+            <span class="engine-toggle-sub">Gemini + OpenRouter fallback</span>
+          </button>
+        </div>
+
+        <div id="pdfOcrCacheNote" class="ocr-info-banner hidden">
+          <span><strong>On-Device ML Kit Devanagari OCR:</strong> Renders every PDF page at crisp high resolution (~2000px, JPEG 0.92) and runs native <strong>Google ML Kit</strong> on Android so Hindi matras stay accurate even on broken-font PDFs.</span>
+        </div>
+
+        <div id="pdfApiKeyBanner" class="api-key-banner hidden">
+          <span>Add a Gemini or OpenRouter API key in Settings for AI Mode — or switch to <strong>Offline OCR</strong> above.</span>
+          <button type="button" class="btn btn-sm btn-primary" id="pdfOpenSettingsBtn">Open Settings</button>
+        </div>
+
+        <!-- Mode Selector: Single PDF vs Dual PDF -->
+        <div class="pdf-mode-switcher" role="tablist" aria-label="PDF Import Mode">
+          <button type="button" class="pdf-mode-btn active" role="tab" aria-selected="true" data-pdf-mode="single" id="pdfModeSingleBtn">
+            <span class="pdf-mode-title">Single PDF Mode</span>
+            <span class="pdf-mode-sub">Combined booklet (Q + Answers)</span>
+          </button>
+          <button type="button" class="pdf-mode-btn" role="tab" aria-selected="false" data-pdf-mode="dual" id="pdfModeDualBtn">
+            <span class="pdf-mode-title">Dual PDF Mode</span>
+            <span class="pdf-mode-sub">Separate Question &amp; Answer PDFs</span>
+          </button>
+        </div>
+
+        <!-- Single PDF Input (combinedPdf) -->
+        <div id="pdfSingleModePanel" class="pdf-mode-panel">
+          <div class="form-group">
+            <label for="combinedPdf">Combined Test Booklet (PDF or Image) *</label>
+            <label for="combinedPdf" class="pdf-dropzone" id="combinedDropzone">
+              <input type="file" id="combinedPdf" name="combinedPdf" accept=".pdf,application/pdf,image/*" class="sr-only" />
+              <span class="pdf-dropzone-icon-svg" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" />
+                  <polyline points="14 2 14 8 20 8" />
+                  <line x1="12" y1="18" x2="12" y2="12" />
+                  <polyline points="9 15 12 12 15 15" />
+                </svg>
+              </span>
+              <span class="pdf-dropzone-title" id="combinedFileLabel">Tap or drop PDF / photo (Questions + Answers)</span>
+              <span class="pdf-dropzone-hint" id="combinedFileMeta">PDF up to 50 MB • Images auto-compressed</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Dual PDF Inputs (questionsPdf & answersPdf) -->
+        <div id="pdfDualModePanel" class="pdf-mode-panel hidden">
+          <div class="pdf-dual-grid">
+            <div class="form-group">
+              <label for="questionsPdf">Question Paper (PDF or Image) *</label>
+              <label for="questionsPdf" class="pdf-dropzone pdf-dropzone-compact" id="questionsDropzone">
+                <input type="file" id="questionsPdf" name="questionsPdf" accept=".pdf,application/pdf,image/*" class="sr-only" />
+                <span class="pdf-dropzone-icon-svg" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" />
+                    <polyline points="14 2 14 8 20 8" />
+                    <line x1="16" y1="13" x2="8" y2="13" />
+                    <line x1="16" y1="17" x2="8" y2="17" />
+                  </svg>
+                </span>
+                <span class="pdf-dropzone-title" id="questionsFileLabel">Upload Questions PDF / Photo</span>
+                <span class="pdf-dropzone-hint" id="questionsFileMeta">Question paper booklet</span>
+              </label>
+            </div>
+            <div class="form-group">
+              <label for="answersPdf">Answer Key &amp; Explanations *</label>
+              <label for="answersPdf" class="pdf-dropzone pdf-dropzone-compact" id="answersDropzone">
+                <input type="file" id="answersPdf" name="answersPdf" accept=".pdf,application/pdf,image/*" class="sr-only" />
+                <span class="pdf-dropzone-icon-svg" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                    <polyline points="22 4 12 14.01 9 11.01" />
+                  </svg>
+                </span>
+                <span class="pdf-dropzone-title" id="answersFileLabel">Upload Answers PDF / Photo</span>
+                <span class="pdf-dropzone-hint" id="answersFileMeta">Key &amp; explanations file</span>
+              </label>
+            </div>
+          </div>
+          <span class="field-hint">PDFs up to 50 MB each • Images are automatically resized &amp; compressed before upload.</span>
+        </div>
+
+        <div class="form-group">
+          <label for="pdfTargetDeckSelect">Save Imported MCQs To *</label>
+          <select id="pdfTargetDeckSelect" class="select-input" required></select>
+        </div>
+
+        <div class="form-group hidden" id="pdfNewDeckNameGroup">
+          <label for="pdfNewDeckTitleInput">New Deck Title *</label>
+          <input type="text" id="pdfNewDeckTitleInput" maxlength="60" placeholder="e.g., Full Mock Test 01" />
+        </div>
+
+        <!-- AI Mode Options -->
+        <div id="pdfAiOptionsPanel" class="pdf-mode-panel">
+          <!-- Printed Book vs Handwritten Notes (Direct Vision) Toggle -->
+          <div class="note-mode-group">
+            <div class="note-mode-toggle" role="tablist" aria-label="Content type">
+              <button type="button" class="note-mode-btn active" role="tab" aria-selected="true" data-note-mode="printed" id="noteModePrintedBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+                </svg>
+                <span>Printed Book</span>
+              </button>
+              <button type="button" class="note-mode-btn" role="tab" aria-selected="false" data-note-mode="handwritten" id="noteModeHandwrittenBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 20h9" />
+                  <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
+                </svg>
+                <span>Handwritten Notes</span>
+              </button>
+            </div>
+            <p id="handwrittenModeHint" class="handwritten-mode-hint hidden">
+              Direct Vision AI enabled — preserves formulas, arrows, powers &amp; Hindi/English handwriting.
+            </p>
+          </div>
+
+          <div class="pdf-options-row">
+            <div class="form-group">
+              <label for="pdfStartQuestionInput">Start Question #</label>
+              <input type="number" id="pdfStartQuestionInput" min="1" max="500" value="1" required />
+            </div>
+            <div class="form-group">
+              <label for="pdfTotalQuestionsInput">Total Questions to Extract *</label>
+              <input type="number" id="pdfTotalQuestionsInput" min="1" max="200" value="100" required />
+            </div>
+          </div>
+          <span class="field-hint" id="pdfBatchPlanHint">Will process sequentially in batches of 12 (3s cooldown between batches, saved after every batch).</span>
+          <label class="checkbox-row" id="fastTextRelayRow">
+            <input type="checkbox" id="fastTextRelayCheckbox" />
+            <span><strong>Fast Text Relay</strong> — extract Hindi/English text via Native ML Kit OCR, then send text-only to OpenRouter (avoids image 422 errors &amp; runs faster).</span>
+          </label>
+        </div>
+
+        <!-- Offline OCR Options -->
+        <div id="pdfOcrOptionsPanel" class="pdf-mode-panel hidden">
+          <div class="pdf-options-row">
+            <div class="form-group">
+              <label for="pdfOcrStartPageInput">Start Page #</label>
+              <input type="number" id="pdfOcrStartPageInput" min="1" max="2000" value="1" />
+            </div>
+            <div class="form-group">
+              <label for="pdfOcrEndPageInput">End Page # (Blank = All)</label>
+              <input type="number" id="pdfOcrEndPageInput" min="1" max="2000" placeholder="All pages" />
+            </div>
+          </div>
+          <label class="checkbox-row">
+            <input type="checkbox" id="pdfTwoColumnCheckbox" checked />
+            <span><strong>2-Column Exam Layout</strong> — read Left column then Right column (recommended for UPSC / Vision IAS PDFs)</span>
+          </label>
+        </div>
+
+        <!-- Live Batch / OCR Progress -->
+        <div id="pdfBatchProgress" class="batch-progress-box hidden" aria-live="polite">
+          <div class="batch-progress-top">
+            <span id="pdfBatchStatusLabel" class="batch-status-label">Preparing...</span>
+            <div class="batch-meta-right">
+              <span id="pdfBatchElapsedLabel" class="batch-elapsed-label hidden">0.0s</span>
+              <span id="pdfEngineBadge" class="engine-badge hidden"></span>
+              <span id="pdfBatchCountLabel" class="batch-count-label">0 MCQs</span>
+            </div>
+          </div>
+          <div class="timer-bar-track batch-bar-track" aria-hidden="true">
+            <div class="batch-bar-fill" id="pdfBatchBarFill"></div>
+          </div>
+          <div id="pdfBatchChips" class="batch-chips"></div>
+        </div>
+
+        <div id="pdfGenStatus" class="bulk-status hidden" role="status" aria-live="polite"></div>
+
+        <div class="modal-footer modal-footer-spread">
+          <button type="button" class="btn btn-outline hidden" id="pdfOpenGeneratedQuizBtn">Start Quiz Now</button>
+          <div class="modal-footer-group">
+            <button type="button" class="btn btn-ghost hidden" id="pdfCancelBtn">Cancel Import</button>
+            <button type="button" class="btn btn-outline hidden" id="pdfResumeBtn">Resume Import</button>
+            <button type="button" class="btn btn-ghost" data-close-modal="pdfGeneratorModal" id="pdfCloseModalBtn">Close</button>
+            <button type="submit" class="btn btn-primary" id="pdfGenerateSubmitBtn">
+              <span class="btn-spinner hidden" id="pdfGenSpinner" aria-hidden="true"></span>
+              <span id="pdfGenerateBtnText">Extract &amp; Save MCQs</span>
+            </button>
+          </div>
+        </div>
+      </form>
+
+      <!-- Step 3: Review & Edit Generated MCQs -->
+      <div id="pdfReviewStep" class="pdf-review-step hidden">
+        <div class="pdf-review-banner">
+          <div>
+            <strong id="pdfReviewTitle">Review &amp; Edit MCQs</strong>
+            <p id="pdfReviewSubtitle">Tap any question to fix OCR/text typos, change the right answer, or remove broken cards.</p>
+          </div>
+          <span class="pdf-review-count-pill" id="pdfReviewCountPill">0 MCQs</span>
+        </div>
+
+        <div class="pdf-review-list" id="pdfReviewList"></div>
+
+        <div class="modal-footer pdf-review-footer">
+          <button type="button" class="btn btn-ghost" id="pdfReviewSaveLibraryBtn">Save to Library</button>
+          <button type="button" class="btn btn-primary" id="pdfReviewStartTestBtn">Start Test Now</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Weak Topics Breakdown & Practice -->
+  <div class="modal-backdrop hidden" id="weakTopicsModal" role="dialog" aria-modal="true" aria-labelledby="weakTopicsModalTitle">
+    <div class="modal modal-lg weak-topics-modal">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="modal-header">
+        <h2 id="weakTopicsModalTitle">Weak Topics &amp; Missed Questions</h2>
+        <button type="button" class="icon-btn modal-close" data-close-modal="weakTopicsModal" aria-label="Close modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+        </button>
+      </div>
+      <p class="weak-topics-sub" id="weakTopicsSubtitle">Grouped by deck/topic so you can fix mistakes fast.</p>
+      <div class="weak-topics-scroll" id="weakTopicsBody"></div>
+      <div class="modal-footer weak-topics-footer">
+        <button type="button" class="btn btn-ghost" data-close-modal="weakTopicsModal">Close</button>
+        <button type="button" class="btn btn-primary" id="practiceAllWeakBtn">Practice Weak Questions</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Confirm Delete -->
+  <div class="modal-backdrop hidden" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+    <div class="modal modal-sm">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="modal-header">
+        <h2 id="confirmModalTitle">Delete Deck?</h2>
+        <button type="button" class="icon-btn modal-close" data-close-modal="confirmModal" aria-label="Close modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+        </button>
+      </div>
+      <p id="confirmModalMessage" class="confirm-text">Are you sure you want to delete this deck? All its flashcards and quiz questions will be removed.</p>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-ghost" data-close-modal="confirmModal">Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirmDeleteBtn">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastNotification" class="toast-notification hidden" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
